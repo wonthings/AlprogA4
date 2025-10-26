@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistem Informasi Statistik - Kabupaten Ngawi</title>
+    <style>
+        /* ==================== Untuk Reset Default Browser Style ==================== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        /* ==================== Pengaturan Body Style ==================== */
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #6b7de8;
+            padding: 20px;
+        }
+
+        /* ==================== Pengaturan Container Utama ==================== */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background-color: white;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        /* ==================== Pengaturan Header Style ==================== */
+        .header {
+            background-color: #1e3c72;
+            color: white;
+            padding: 30px;
+            display: flex;
+            align-items: center;
+            gap: 30px;
+        }
+
+        /* ==================== Pengaturan Logo ==================== */
+        .logo {
+            flex-shrink: 0;
+        }
+
+        .logo img {
+            width: 100px;
+            height: 100px;
+            object-fit: contain;
+        }
+
+        /* ==================== Pengaturan Teks Header ==================== */
+        .header-text {
+            flex: 1;
+        }
+
+        .header h1 {
+            margin: 0;
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+
+        .header h2 {
+            margin: 0;
+            font-size: 20px;
+            font-style: italic;
+            font-weight: normal;
+        }
+
+        /* ==================== Content Wrapper (Sidebar + Main Content) ==================== */
+        .content-wrapper {
+            display: flex;
+            min-height: 500px;
+        }
+
+        /* ==================== Pengaturan Sidebar Style ==================== */
+        .sidebar {
+            width: 250px;
+            background-color: #f5f5f5;
+            padding: 20px;
+            border-right: 1px solid #ddd;
+        }
+
+        .sidebar h3 {
+            color: #1e3c72;
+            margin-bottom: 20px;
+            font-size: 18px;
+        }
+
+        /* ==================== Menu List di Sidebar ==================== */
+        .menu-list {
+            list-style: none;
+        }
+
+        .menu-item {
+            margin-bottom: 10px;
+        }
+
+        /* ==================== Pengaturan Tombol Menu ==================== */
+        .menu-item button {
+            width: 100%;
+            padding: 15px;
+            background-color: white;
+            border: 2px solid #ddd;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 15px;
+            text-align: left;
+            transition: all 0.3s;
+        }
+
+        /* ==================== Pengaturan Tombol Menu yang Aktif ==================== */
+        .menu-item button.active {
+            background-color: #1e3c72;
+            color: white;
+            border-color: #1e3c72;
+        }
+
+        /* ==================== Pengaturan Main Content Style ==================== */
+        .main-content {
+            flex: 1;
+            padding: 40px;
+        }
+        .content-section {
+            display: none;
+        }
+        .content-section.active {
+            display: block;
+        }
+
+        /* ==================== Pengaturan Judul Section ==================== */
+        .section-title {
+            color: #1e3c72;
+            font-size: 28px;
+            margin-bottom: 10px;
+            padding-bottom: 15px;
+            border-bottom: 4px solid #6b7de8;
+        }
+
+        /* ==================== Pengaturan Deskripsi Section ==================== */
+        .section-description {
+            color: #666;
+            margin-bottom: 30px;
+            font-size: 16px;
+            line-height: 1.6;
+        }
+
+        /* ==================== Pengaturan Info Box (Box Peta yang Bisa Diklik) ==================== */
+        .info-box {
+            background-color: #f093fb;
+            color: white;
+            padding: 25px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        /* ==================== Container untuk Stats Cards ==================== */
+        .stats-cards {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+        }
+
+        /* ==================== Pengaturan Box Statistik ==================== */
+        .stat-card {
+            background-color: #6b7de8;
+            color: white;
+            padding: 25px;
+            border-radius: 10px;
+            flex: 1;
+            min-width: 220px;
+            text-align: center;
+        }
+
+        .stat-card h3 {
+            margin: 0 0 15px 0;
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .stat-card .value {
+            font-size: 36px;
+            font-weight: bold;
+            margin: 10px 0;
+        }
+
+        .stat-card .unit {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+
+        /* ==================== Pengaturan Grid untuk Box Geografis ==================== */
+        .geo-grid {
+            display: flex;
+            gap: 20px;
+            margin: 30px 0;
+            flex-wrap: wrap;
+        }
+
+        /* ==================== Pengaturan Box Info Geografis (Batas Wilayah) ==================== */
+        .geo-card {
+            background-color: #f9f9f9;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            padding: 20px;
+            flex: 1;
+            min-width: 280px;
+        }
+
+        .geo-card h4 {
+            color: #1e3c72;
+            margin: 0 0 12px 0;
+            font-size: 16px;
+        }
+
+        .geo-card p {
+            margin: 0;
+            color: #555;
+            line-height: 1.5;
+        }
+
+        /* ==================== Pengaturan Section Tabel ==================== */
+        .table-section {
+            margin-top: 40px;
+        }
+
+        .table-section h3 {
+            color: #1e3c72;
+            margin-bottom: 20px;
+            font-size: 22px;
+        }
+
+        /* ==================== Container Tabel dengan Scroll ==================== */
+        .table-container {
+            overflow-x: auto;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        /* ==================== Pengaturan Tabel Dasar ==================== */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background-color: white;
+        }
+
+        /* ==================== Header Tabel ==================== */
+        table thead {
+            background-color: #1e3c72;
+            color: white;
+        }
+
+        table th {
+            padding: 15px;
+            text-align: left;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        /* ==================== Cell Tabel ==================== */
+        table td {
+            padding: 12px 15px;
+            border-bottom: 1px solid #e0e0e0;
+            font-size: 14px;
+            color: #333;
+        }
+
+        /* ==================== Baris Genap (Warna Bergantian) ==================== */
+        table tbody tr:nth-child(even) {
+            background-color: #f8f8f8;
+        }
+
+        /* ==================== Baris Terakhir (Total) dengan Warna Khusus ==================== */
+        table tbody tr:last-child {
+            background-color: #6b7de8;
+            color: white;
+            font-weight: bold;
+        }
+
+        table tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        /* ==================== Pengaturan Footer Style ==================== */
+        footer {
+            background-color: #1e3c72;
+            color: white;
+            text-align: center;
+            padding: 20px;
+        }
+
+        footer p {
+            margin: 5px 0;
+            font-size: 14px;
+        }
+
+        footer a {
+            color: #ffd700;
+            text-decoration: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- ==================== Untuk membuat isi Header dengan Logo dan Judul ==================== -->
+        <div class="header">
+            <div class="logo">
+                <img src="Lambang_Kabupaten_Ngawi_(svg).svg.png" alt="Logo Kabupaten Ngawi">
+            </div>
+            <div class="header-text">
+                <h1>SISTEM INFORMASI STATISTIK</h1>
+                <h2>Kabupaten Ngawi</h2>
+            </div>
+        </div>
+
+        <div class="content-wrapper">
+            <!-- ==================== Untuk membuat isi Sidebar Menu Navigasi ==================== -->
+            <div class="sidebar">
+                <h3>Menu Informasi</h3>
+                <ul class="menu-list">
+                    <li class="menu-item">
+                        <button onclick="showSection('geografi')" class="active">📊 Geografi</button>
+                    </li>
+                    <li class="menu-item">
+                        <button onclick="showSection('penduduk')">📊 Penduduk</button>
+                    </li>
+                    <li class="menu-item">
+                        <button onclick="window.open('https://ngawikab.bps.go.id/id', '_blank')">📊 Ekonomi</button>
+                    </li>
+                    <li class="menu-item">
+                        <button onclick="window.open('https://ngawikab.bps.go.id/id', '_blank')">📊 Pendidikan</button>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- ==================== Area Konten Utama ==================== -->
+            <div class="main-content">
+                
+                <!-- ==================== Untuk Membuat isi Section Geografi ==================== -->
+                <div id="geografi" class="content-section active">
+                    <h2 class="section-title">Informasi Geografis</h2>
+
+                    <!-- Info Box untuk Link Peta -->
+                    <div class="info-box" onclick="window.open('https://ngawikab.go.id/peta-ngawi/', '_blank')">
+                        <h3>📍 Peta Kabupaten Ngawi</h3>
+                        <p>Klik untuk melihat peta administrasi Kabupaten Ngawi</p>
+                    </div>
+
+                    <!-- Pengaturan Bagian Statistik Geografis -->
+                    <div class="stats-cards">
+                        <div class="stat-card">
+                            <h3>Luas Wilayah</h3>
+                            <div class="value">1.395,80</div>
+                            <div class="unit">km²</div>
+                        </div>
+                        <div class="stat-card">
+                            <h3>Jumlah Kecamatan</h3>
+                            <div class="value">19</div>
+                            <div class="unit">Kecamatan</div>
+                        </div>
+                        <div class="stat-card">
+                            <h3>Jumlah Desa</h3>
+                            <div class="value">213</div>
+                            <div class="unit">Desa/Kelurahan</div>
+                        </div>
+                    </div>
+
+                    <!-- Pengaturan Bagian Batas Wilayah -->
+                    <div class="geo-grid">
+                        <div class="geo-card">
+                            <h4>🗺️ Batas Wilayah Utara</h4>
+                            <p>Kabupaten Grobogan dan Kabupaten Blora</p>
+                        </div>
+                        <div class="geo-card">
+                            <h4>🗺️ Batas Wilayah Timur</h4>
+                            <p>Kabupaten Madiun dan Kabupaten Magetan</p>
+                        </div>
+                        <div class="geo-card">
+                            <h4>🗺️ Batas Wilayah Selatan</h4>
+                            <p>Kabupaten Pacitan dan Kabupaten Ponorogo</p>
+                        </div>
+                        <div class="geo-card">
+                            <h4>🗺️ Batas Wilayah Barat</h4>
+                            <p>Kabupaten Sragen</p>
+                        </div>
+                    </div>
+
+                    <!-- Pengaturan Tabel Data Luas Wilayah -->
+                    <div class="table-section">
+                        <h3>Data Luas Wilayah per Kecamatan</h3>
+                        <div class="table-container">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>No</th>
+                                        <th>Kecamatan</th>
+                                        <th>Luas Wilayah (km²)</th>
+                                        <th>Persentase (%)</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr><td>1</td><td>Ngrambe</td><td>67,64</td><td>4,85</td></tr>
+                                    <tr><td>2</td><td>Jogorogo</td><td>71,10</td><td>5,09</td></tr>
+                                    <tr><td>3</td><td>Kendal</td><td>87,04</td><td>6,24</td></tr>
+                                    <tr><td>4</td><td>Geneng</td><td>54,25</td><td>3,89</td></tr>
+                                    <tr><td>5</td><td>Kwadungan</td><td>32,66</td><td>2,34</td></tr>
+                                    <tr><td>6</td><td>Padas</td><td>42,32</td><td>3,03</td></tr>
+                                    <tr><td>7</td><td>Ngawi</td><td>81,08</td><td>5,81</td></tr>
+                                    <tr><td>8</td><td>Paron</td><td>106,13</td><td>7,60</td></tr>
+                                    <tr><td>9</td><td>Kedunggalar</td><td>104,49</td><td>7,49</td></tr>
+                                    <tr><td>10</td><td>Widodaren</td><td>112,47</td><td>8,06</td></tr>
+                                    <tr><td>11</td><td>Mantingan</td><td>68,75</td><td>4,93</td></tr>
+                                    <tr><td>12</td><td>Pangkur</td><td>29,96</td><td>2,15</td></tr>
+                                    <tr><td>13</td><td>Bringin</td><td>67,77</td><td>4,86</td></tr>
+                                    <tr><td>14</td><td>Sine</td><td>81,49</td><td>5,84</td></tr>
+                                    <tr><td>15</td><td>Gerih</td><td>33,84</td><td>2,42</td></tr>
+                                    <tr><td>16</td><td>Pitu</td><td>79,41</td><td>5,69</td></tr>
+                                    <tr><td>17</td><td>Karangjati</td><td>70,83</td><td>5,07</td></tr>
+                                    <tr><td>18</td><td>Karanganyar</td><td>157,77</td><td>11,30</td></tr>
+                                    <tr><td>19</td><td>Kasreman</td><td>46,81</td><td>3,35</td></tr>
+                                    <tr><td colspan="2">TOTAL</td><td>1.395,80</td><td>100,00</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ==================== Untuk Membuat Isi Section Penduduk ==================== -->
+                <div id="penduduk" class="content-section">
+                    <h2 class="section-title">Informasi Kependudukan</h2>
+                    <p class="section-description">Data demografi dan statistik penduduk Kabupaten Ngawi</p>
+
+                    <!-- Pengaturan Kotak Statistik Penduduk -->
+                    <div class="stats-cards">
+                        <div class="stat-card">
+                            <h3>Total Penduduk</h3>
+                            <div class="value">907.002</div>
+                            <div class="unit">Jiwa (2024)</div>
+                        </div>
+                        <div class="stat-card">
+                            <h3>Kepadatan Penduduk</h3>
+                            <div class="value">650</div>
+                            <div class="unit">Jiwa/km²</div>
+                        </div>
+                    </div>
+
+                    <!-- Pengaturan Untuk Tabel Data Penduduk -->
+                    <div class="table-section">
+                        <h3>Jumlah Penduduk per Kecamatan 2024</h3>
+                        <div class="table-container">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>No</th>
+                                        <th>Kecamatan</th>
+                                        <th>Laki-laki</th>
+                                        <th>Perempuan</th>
+                                        <th>Total</th>
+                                        <th>Kepadatan (Jiwa/km²)</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr><td>1</td><td>Ngrambe</td><td>22.014</td><td>22.450</td><td>44.464</td><td>658</td></tr>
+                                    <tr><td>2</td><td>Jogorogo</td><td>22.438</td><td>22.712</td><td>45.150</td><td>636</td></tr>
+                                    <tr><td>3</td><td>Kendal</td><td>26.640</td><td>26.950</td><td>53.590</td><td>616</td></tr>
+                                    <tr><td>4</td><td>Geneng</td><td>26.034</td><td>26.898</td><td>52.932</td><td>976</td></tr>
+                                    <tr><td>5</td><td>Kwadungan</td><td>13.317</td><td>13.828</td><td>27.145</td><td>832</td></tr>
+                                    <tr><td>6</td><td>Padas</td><td>17.449</td><td>17.813</td><td>35.262</td><td>834</td></tr>
+                                    <tr><td>7</td><td>Ngawi</td><td>42.187</td><td>43.630</td><td>85.817</td><td>1.058</td></tr>
+                                    <tr><td>8</td><td>Paron</td><td>47.491</td><td>48.392</td><td>95.883</td><td>904</td></tr>
+                                    <tr><td>9</td><td>Kedunggalar</td><td>36.865</td><td>36.804</td><td>73.669</td><td>706</td></tr>
+                                    <tr><td>10</td><td>Widodaren</td><td>36.778</td><td>36.793</td><td>73.571</td><td>655</td></tr>
+                                    <tr><td>11</td><td>Mantingan</td><td>19.029</td><td>19.094</td><td>38.123</td><td>555</td></tr>
+                                    <tr><td>12</td><td>Pangkur</td><td>13.962</td><td>14.300</td><td>28.262</td><td>944</td></tr>
+                                    <tr><td>13</td><td>Bringin</td><td>16.021</td><td>16.216</td><td>32.237</td><td>476</td></tr>
+                                    <tr><td>14</td><td>Sine</td><td>23.509</td><td>23.567</td><td>47.076</td><td>578</td></tr>
+                                    <tr><td>15</td><td>Gerih</td><td>18.926</td><td>19.264</td><td>38.190</td><td>1.130</td></tr>
+                                    <tr><td>16</td><td>Pitu</td><td>15.579</td><td>15.660</td><td>31.239</td><td>394</td></tr>
+                                    <tr><td>17</td><td>Karangjati</td><td>23.779</td><td>24.570</td><td>48.349</td><td>683</td></tr>
+                                    <tr><td>18</td><td>Karanganyar</td><td>15.504</td><td>14.975</td><td>30.479</td><td>193</td></tr>
+                                    <tr><td>19</td><td>Kasreman</td><td>12.766</td><td>12.798</td><td>25.564</td><td>547</td></tr>
+                                    <tr><td colspan="2">TOTAL</td><td>450.288</td><td>456.714</td><td>907.002</td><td>650</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ==================== Untuk Membuat Isi Footer ==================== -->
+        <footer>
+            <p>&copy; 2024 Sistem Informasi Statistik Kabupaten Ngawi | Data bersumber dari BPS Kabupaten Ngawi</p>
+            <p>Untuk informasi lebih lanjut, kunjungi <a href="https://ngawikab.go.id/" target="_blank">Pemerintah Kabupaten Ngawi</a></p>
+        </footer>
+    </div>
+
+    <!-- ==================== JAVASCRIPT untuk Interaktivitas ==================== -->
+    <script>
+        // Fungsi untuk menampilkan section tertentu
+        function showSection(sectionId) {
+            // Ambil semua element dengan class 'content-section'
+            var sections = document.querySelectorAll('.content-section');
+            // Ambil semua tombol menu
+            var buttons = document.querySelectorAll('.menu-item button');
+            
+            // Loop untuk menghapus class 'active' dari semua section
+            for (var i = 0; i < sections.length; i++) {
+                sections[i].classList.remove('active');
+            }
+            
+            // Loop untuk menghapus class 'active' dari semua tombol
+            for (var i = 0; i < buttons.length; i++) {
+                buttons[i].classList.remove('active');
+            }
+            
+            // Tambahkan class 'active' ke section yang dipilih
+            document.getElementById(sectionId).classList.add('active');
+            // Tambahkan class 'active' ke tombol yang diklik
+            event.target.classList.add('active');
+        }
+    </script>
+</body>
+</html>
